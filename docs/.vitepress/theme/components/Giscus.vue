@@ -13,11 +13,11 @@ const container = ref(null)
 
 // 사용자가 giscus.app에서 발급받은 4개 ID로 치환 필요
 const GISCUS_CONFIG = {
-  repo: 'YOUR_USERNAME/YOUR_REPO',          // 예: cmaven/cmaven.github.io
-  repoId: 'YOUR_REPO_ID',                   // R_xxx...
-  category: 'Announcements',                 // 또는 General 등
-  categoryId: 'YOUR_CATEGORY_ID',           // DIC_xxx...
-  mapping: 'pathname',                       // URL pathname 기반 매핑
+  repo: 'cmaven-e/cmaven-e.github.io',
+  repoId: 'R_kgDOSWlcrg',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOSWlcrs4C9y2N',
+  mapping: 'pathname',
   reactionsEnabled: '1',
   emitMetadata: '0',
   inputPosition: 'bottom',

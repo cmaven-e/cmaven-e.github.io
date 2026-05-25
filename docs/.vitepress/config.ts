@@ -154,7 +154,7 @@ const SITE_HOSTNAME = 'https://YOUR_USERNAME.github.io'
 
 // Cloudflare Web Analytics 토큰 — dash.cloudflare.com에서 발급 후 치환
 // 비워두면 analytics 스크립트가 삽입되지 않음
-const CF_ANALYTICS_TOKEN = 'YOUR_CF_TOKEN'
+const CF_ANALYTICS_TOKEN = 'a1374a29c2664748a7d635c4d6816ad5'
 
 export default defineConfig({
   title: 'cblogs',

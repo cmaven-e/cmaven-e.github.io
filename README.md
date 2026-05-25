@@ -1,4 +1,4 @@
-<!-- README.md: cblogs VitePress 기반 정보전달 블로그 플랫폼 | 생성일: 2026-04-09 | 수정일: 2026-05-07 -->
+<!-- README.md: cblogs VitePress 기반 정보전달 블로그 플랫폼 | 생성일: 2026-04-09 | 수정일: 2026-05-25 -->
 
 # cblogs
 
@@ -6,7 +6,7 @@ VitePress 기반 정보전달 블로그 플랫폼. 자동 카테고리 스캔, G
 
 ---
 
-## 프로젝트 개요
+## 1. 프로젝트 개요
 
 **cblogs**는 마크다운 기반의 정보전달 블로그입니다. 문서를 `docs/posts/{category}/{subcategory}/*.md` 구조로 작성하면, 자동으로:
 
@@ -16,7 +16,7 @@ VitePress 기반 정보전달 블로그 플랫폼. 자동 카테고리 스캔, G
 
 기본 Frontmatter로 메타데이터(제목, 설명, 날짜, 태그)를 관리하며, **재시작 없이** HMR(Hot Module Replacement)로 변경사항이 즉시 반영됩니다.
 
-### 핵심 기능
+### 1.1 핵심 기능
 
 - **자동 카테고리 스캔** — `posts/` 디렉터리 구조를 읽어 사이드바·카드 자동 생성
 - **GFM Alert** — 5가지 경고창 (NOTE, TIP, IMPORTANT, WARNING, CAUTION)
@@ -27,7 +27,7 @@ VitePress 기반 정보전달 블로그 플랫폼. 자동 카테고리 스캔, G
 
 ---
 
-## 프로젝트 구조
+## 2. 프로젝트 구조
 
 ```
 cblogs/
@@ -59,6 +59,8 @@ cblogs/
 │   │   └── linux/                  # 리눅스
 │   │       └── server/             # 서버
 │   └── index.md                    # 홈페이지
+├── scripts/
+│   └── setup-giscus.mjs            # Giscus 자동 설정 스크립트
 ├── Dockerfile                      # 프로덕션 멀티스테이지 빌드
 ├── docker-compose.yml              # 프로덕션 환경
 ├── docker-compose.dev.yml          # 개발 환경 (HMR + 볼륨 마운트)
@@ -70,9 +72,9 @@ cblogs/
 
 ---
 
-## 빠른 시작
+## 3. 빠른 시작
 
-### 개발 환경 (Docker Compose + HMR)
+### 3.1 개발 환경 (Docker Compose + HMR)
 
 ```bash
 # 시작 — 파일 변경 자동 감지 + 브라우저 자동 새로고침
@@ -87,7 +89,7 @@ docker compose -f docker-compose.dev.yml down
 
 접속: **http://localhost:3031**
 
-### 프로덕션 환경 (Docker Compose)
+### 3.2 프로덕션 환경 (Docker Compose)
 
 ```bash
 # 빌드 및 시작
@@ -103,7 +105,7 @@ docker compose down
 docker compose down --rmi all --volumes
 ```
 
-### 로컬 실행 (Node.js 20+)
+### 3.3 로컬 실행 (Node.js 20+)
 
 ```bash
 # 의존성 설치
@@ -126,9 +128,9 @@ npm run docs:preview
 
 ---
 
-## 문서 작성 포맷 가이드
+## 4. 문서 작성 포맷 가이드
 
-### Frontmatter 필수 필드
+### 4.1 Frontmatter 필수 필드
 
 모든 포스트는 파일 상단에 YAML 형식의 메타데이터를 작성합니다:
 
@@ -154,7 +156,7 @@ tags: [keyword1, keyword2]
 | `subcategory` | 중분류 (카테고리 하위 폴더명) | `server`, `frontend`, `productivity` |
 | `tags` | 검색 태그 배열 | `[Ubuntu, nginx, HTTPS, SSL]` |
 
-### SEO 권장 규칙
+### 4.2 SEO 권장 규칙
 
 1. **H1은 페이지당 정확히 1개** — Frontmatter `title`이 자동으로 H1이 됨. 본문에 추가 H1 금지.
 2. **섹션은 `##` (H2)부터 시작** — H1 중복 사용 금지.
@@ -163,7 +165,7 @@ tags: [keyword1, keyword2]
 5. **내부 링크 2개 이상 권장** — 사이트 구조를 검색 엔진에 명시.
 6. **이미지 `alt` 속성 작성** — SEO + 접근성 개선.
 
-### GFM Alert 5종
+### 4.3 GFM Alert 5종
 
 GitHub Flavored Markdown의 경고창 문법. 5가지 스타일 제공:
 
@@ -192,7 +194,7 @@ GitHub Flavored Markdown의 경고창 문법. 5가지 스타일 제공:
 > [!WARNING]
 > 주황색 테두리의 경고 박스
 
-### 이모지 Shortcode
+### 4.4 이모지 Shortcode
 
 markdown-it-emoji로 자동 처리. 자주 쓰는 것:
 
@@ -209,7 +211,7 @@ markdown-it-emoji로 자동 처리. 자주 쓰는 것:
 
 [emoji shortcodes 완전 목록](https://github.com/markdown-it/markdown-it-emoji/blob/master/lib/data/full.json)
 
-### Mermaid 다이어그램
+### 4.5 Mermaid 다이어그램
 
 코드 펜스에서 `mermaid` 언어 지정:
 
@@ -222,7 +224,7 @@ graph TD
 
 지원하는 다이어그램: flowchart, sequenceDiagram, classDiagram, stateDiagram, pie, gantt 등.
 
-### 표준 템플릿 포스트
+### 4.6 표준 템플릿 포스트
 
 [`docs/posts/linux/server/ubuntu-nginx-https-letsencrypt.md`](./docs/posts/linux/server/ubuntu-nginx-https-letsencrypt.md)를 **포맷 표준**으로 참조하세요.
 
@@ -235,9 +237,9 @@ graph TD
 
 ---
 
-## 문서 관리
+## 5. 문서 관리
 
-### 새 포스트 추가
+### 5.1 새 포스트 추가
 
 1. 카테고리/서브카테고리 폴더 생성:
 ```bash
@@ -265,7 +267,7 @@ EOF
 
 3. 저장 후 자동 반영 — 새로고침하면 사이드바와 홈 카드에 즉시 표시됨.
 
-### 포스트 삭제
+### 5.2 포스트 삭제
 
 ```bash
 # 단일 페이지 삭제
@@ -277,64 +279,75 @@ rm -rf docs/posts/tech/devops
 
 삭제 후 VitePress 재시작 또는 HMR 반영 대기.
 
-### 포스트 순서
+### 5.3 포스트 순서
 
 포스트는 **날짜 역순** (최신순)으로 정렬됩니다. `date` 필드 수정으로 순서 변경 가능.
 
 ---
 
-## 커스터마이즈 가이드
+## 6. 커스터마이즈 가이드
 
-### 방문자 통계 — Cloudflare Web Analytics
+### 6.1 방문자 통계 — Cloudflare Web Analytics
 
 **장점**:
 - 완전 무료 (무제한)
 - 쿠키 없음, GDPR 친화적
 - 실시간 대시보드
 
-**가입 절차**:
+#### 6.1.1 가입 절차
 
 1. https://dash.cloudflare.com/ 에서 계정 생성
 2. Web Analytics → **Add a site** (Free)
 3. 사이트 이름 입력 → **추적 코드 발급**
 4. 발급된 token 복사
 
-**설정 적용**:
+#### 6.1.2 설정 적용
 
-`docs/.vitepress/config.ts`의 `head` 배열에 스크립트 추가:
+`docs/.vitepress/config.ts` 상단의 `CF_ANALYTICS_TOKEN` 상수 값을 발급받은 토큰으로 교체합니다. 토큰이 비어있거나 기본 placeholder(`'YOUR_CF_TOKEN'`)이면 스크립트는 자동으로 주입되지 않습니다.
 
 ```typescript
-export default defineConfig({
-  // ... 기타 설정
-  head: [
+// Cloudflare Web Analytics 토큰 — dash.cloudflare.com에서 발급 후 치환
+// 비워두면 analytics 스크립트가 삽입되지 않음
+const CF_ANALYTICS_TOKEN = 'YOUR_CF_TOKEN'
+```
+
+상수만 바꾸면 아래 `head` 항목이 조건부로 자동 삽입됩니다 (별도 편집 불필요):
+
+```typescript
+head: [
+  // ... 기타 head 항목들
+  ...(CF_ANALYTICS_TOKEN && CF_ANALYTICS_TOKEN !== 'YOUR_CF_TOKEN' ? [
     ['script', {
       defer: '',
       src: 'https://static.cloudflareinsights.com/beacon.min.js',
-      'data-cf-beacon': '{"token": "YOUR_TOKEN_HERE"}'
-    }]
-  ],
-  // ...
-})
+      'data-cf-beacon': JSON.stringify({ token: CF_ANALYTICS_TOKEN }),
+    }] as ['script', Record<string, string>],
+  ] : []),
+]
 ```
 
-**주의**:
+#### 6.1.3 주의 사항
+
 - 데이터 반영까지 **24시간** 소요
 - 로컬 개발 환경(`localhost`)에서는 추적되지 않음 (정상)
 - 대시보드: https://dash.cloudflare.com → Web Analytics
 
-### 댓글 — Giscus (GitHub Discussions 기반)
+### 6.2 댓글 — Giscus (GitHub Discussions 기반)
 
 **장점**:
 - 광고 없음, 완전 무료
 - GitHub 저장소 그대로 사용
 - Discussions로 관리 용이
 
-**선행 조건**:
+> [!NOTE]
+> `docs/.vitepress/theme/components/Giscus.vue`와 `CustomLayout.vue` 연동은 **이미 완료**되어 있습니다. giscus.app에서 발급받은 ID 4개만 주입하면 바로 동작합니다.
+
+#### 6.2.1 선행 조건
 
 1. 저장소 **Settings** → **Features** → **Discussions** 활성화
 2. [https://github.com/apps/giscus](https://github.com/apps/giscus) 에서 앱 설치
 
-**설정 생성**:
+#### 6.2.2 스니펫 발급 (giscus.app)
 
 [https://giscus.app](https://giscus.app) 에 접속:
 
@@ -342,75 +355,104 @@ export default defineConfig({
 2. **Page ↔️ Discussions Mapping**: `pathname` 선택 (기본값)
 3. **Reactions**: 활성화 권장
 4. **Discussions Category**: `Announcements` 선택
-5. 아래 코드 생성 — `data-repo`, `data-repo-id`, `data-category-id` 복사
+5. 페이지 하단에 아래와 같은 `<script>` 스니펫이 생성됨 — **통째로 복사**
 
-**Vue 컴포넌트 작성**:
-
-`docs/.vitepress/theme/components/Giscus.vue`:
-
-```vue
-<script setup>
-import { onMounted, ref, watch } from 'vue'
-import { useData } from 'vitepress'
-
-const { isDark } = useData()
-const container = ref(null)
-
-function load() {
-  if (!container.value) return
-  container.value.innerHTML = ''
-
-  const s = document.createElement('script')
-  s.src = 'https://giscus.app/client.js'
-  s.setAttribute('data-repo', 'your-user/your-repo')
-  s.setAttribute('data-repo-id', 'R_kgDOxxxx')
-  s.setAttribute('data-category', 'Announcements')
-  s.setAttribute('data-category-id', 'DIC_kwDOxxxx')
-  s.setAttribute('data-mapping', 'pathname')
-  s.setAttribute('data-reactions-enabled', '1')
-  s.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
-  s.setAttribute('data-lang', 'ko')
-  s.crossOrigin = 'anonymous'
-  s.async = true
-
-  container.value.appendChild(s)
-}
-
-onMounted(load)
-watch(isDark, load)  // 다크모드 전환 시 다시 로드
-</script>
-
-<template>
-  <div ref="container" class="giscus-container" />
-</template>
-
-<style scoped>
-.giscus-container {
-  margin-top: 2rem;
-}
-</style>
-```
-
-**포스트 페이지에 삽입**:
-
-`docs/.vitepress/theme/Layout.vue` (또는 CustomLayout.vue)에서:
-
-```vue
-<template>
-  <!-- ... -->
-  <Giscus v-if="isPost" />
-</template>
-
-<script setup>
-import { useRoute } from 'vitepress'
-import Giscus from './components/Giscus.vue'
-
-const route = useRoute()
-const isPost = route.path.startsWith('/posts/')
+```html
+<script src="https://giscus.app/client.js"
+        data-repo="user/your-repo"
+        data-repo-id="R_xxxxxxxxxxxx"
+        data-category="Announcements"
+        data-category-id="DIC_xxxxxxxxxxxx"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="ko"
+        crossorigin="anonymous"
+        async>
 </script>
 ```
 
-### 색상 테마 변경
+#### 6.2.3 자동 적용 — `npm run setup:giscus`
+
+복사한 스니펫을 stdin으로 넘기면 `docs/.vitepress/theme/components/Giscus.vue`의 `GISCUS_CONFIG`가 자동 갱신됩니다. **프로젝트 루트**(`package.json`이 있는 디렉터리)에서 아래 3가지 방법 중 하나를 선택하세요.
+
+**방법 1 — 대화식 (가장 일반적)**
+
+```bash
+npm run setup:giscus
+```
+
+실행하면 안내 메시지가 출력됩니다:
+
+```
+giscus.app에서 복사한 <script ...></script> 전체를 붙여넣고 Ctrl+D를 누르세요.
+```
+
+이 상태에서 6.2.2에서 복사한 `<script>` 스니펫을 **그대로 붙여넣고**, 줄바꿈 후 **Ctrl+D**(EOF 신호)를 누릅니다.
+
+**방법 2 — 클립보드에서 한 번에**
+
+giscus.app에서 스니펫을 복사한 직후 한 줄로 처리:
+
+```bash
+# Linux (xclip 필요)
+xclip -selection clipboard -o | npm run setup:giscus
+
+# WSL
+powershell.exe -c Get-Clipboard | npm run setup:giscus
+
+# macOS
+pbpaste | npm run setup:giscus
+```
+
+**방법 3 — 파일에서 읽기**
+
+```bash
+# snippet.txt에 <script ...></script> 저장 후
+npm run setup:giscus < snippet.txt
+```
+
+**성공 시 출력 예**:
+
+```
+[setup-giscus] Giscus.vue 갱신 완료:
+  repo:        user/your-repo
+  repoId:      R_xxxxxxxxxxxx
+  category:    Announcements
+  categoryId:  DIC_xxxxxxxxxxxx
+  mapping:     pathname
+  lang:        ko
+```
+
+> [!NOTE]
+> 스크립트는 `Giscus.vue` 파일만 수정하므로 빌드/재시작은 불필요합니다. 개발 서버가 실행 중이면 HMR로 즉시 반영됩니다. Docker 안에서 작업한다면 컨테이너 셸로 들어가서 실행하거나 호스트에서 실행하세요.
+
+스크립트가 자동으로 추출하는 속성:
+`data-repo`, `data-repo-id`, `data-category`, `data-category-id`, `data-mapping`, `data-reactions-enabled`, `data-emit-metadata`, `data-input-position`, `data-lang`.
+나머지(`data-strict`, `data-theme` 등)는 `Giscus.vue`가 다크모드 상태에 맞춰 직접 처리합니다.
+
+#### 6.2.4 수동 적용 (스크립트를 쓰지 않는 경우)
+
+`docs/.vitepress/theme/components/Giscus.vue` 상단의 `GISCUS_CONFIG` 객체 값을 직접 수정합니다.
+
+```typescript
+const GISCUS_CONFIG = {
+  repo: 'user/your-repo',
+  repoId: 'R_xxxxxxxxxxxx',
+  category: 'Announcements',
+  categoryId: 'DIC_xxxxxxxxxxxx',
+  mapping: 'pathname',
+  reactionsEnabled: '1',
+  emitMetadata: '0',
+  inputPosition: 'bottom',
+  lang: 'ko',
+}
+```
+
+### 6.3 색상 테마 변경
 
 **CSS 변수 위치**: `docs/.vitepress/theme/style.css`
 
@@ -465,7 +507,7 @@ const isPost = route.path.startsWith('/posts/')
 }
 ```
 
-### 카테고리 추가
+### 6.4 카테고리 추가
 
 1. **매핑 추가** — `docs/.vitepress/config.ts`:
 
@@ -517,9 +559,9 @@ EOF
 
 ---
 
-## GitHub Pages 배포
+## 7. GitHub Pages 배포
 
-### Jekyll vs VitePress 빌드 차이
+### 7.1 Jekyll vs VitePress 빌드 차이
 
 GitHub Pages는 **Jekyll**을 네이티브로 지원하므로, Jekyll 프로젝트는 저장소에 push만 하면 GitHub이 자동으로 빌드·서비스합니다.
 **VitePress는 Jekyll이 아니므로** GitHub이 직접 빌드해주지 않습니다. 정적 산출물을 만들어 Pages에 업로드하는 과정을 직접 구성해야 합니다.
@@ -534,11 +576,11 @@ GitHub Pages는 **Jekyll**을 네이티브로 지원하므로, Jekyll 프로젝�
 
 cblogs 저장소에는 `.github/workflows/deploy.yml`이 이미 포함되어 있어, 아래 절차대로 Pages Source만 "GitHub Actions"로 설정하면 main push 시마다 자동 배포됩니다.
 
-### Step-by-Step 배포 가이드 (User/Org Pages)
+### 7.2 Step-by-Step 배포 가이드 (User/Org Pages)
 
 `<username>.github.io` 형태로 cblogs를 서비스하려면 아래 순서를 따릅니다.
 
-#### ① GitHub username/Organization 결정
+#### 7.2.1 GitHub username/Organization 결정
 
 - 새 계정·organization을 만들거나 기존 계정의 username을 사용
 - **GitHub username 규칙**
@@ -546,13 +588,13 @@ cblogs 저장소에는 `.github/workflows/deploy.yml`이 이미 포함되어 있
   - 언더스코어(`_`) **사용 불가**
   - 하이픈으로 시작/끝나지 않으며, 연속 하이픈도 불가
 
-#### ② User/Org Pages 저장소 생성
+#### 7.2.2 User/Org Pages 저장소 생성
 
 - 저장소명은 정확히 `<username>.github.io` (대소문자 포함 username과 일치)
 - **Public** 으로 생성 (Free 플랜은 Private 저장소의 Pages 기능에 제한이 있음)
 - 초기화 시 README/`.gitignore` 추가하지 않음 (push 충돌 방지)
 
-#### ③ cblogs 코드를 새 저장소로 push
+#### 7.2.3 cblogs 코드를 새 저장소로 push
 
 ```bash
 # 새 원격 저장소 등록
@@ -568,14 +610,14 @@ git push -u origin main
 > [!TIP]
 > 기존 `origin`이 다른 저장소를 가리키면 `git remote set-url origin <new-url>` 로 교체합니다.
 
-#### ④ Pages 배포 소스 설정
+#### 7.2.4 Pages 배포 소스 설정
 
 저장소 페이지 → **Settings** → **Pages**:
 
 - **Source**: `GitHub Actions` 선택 (`Deploy from a branch` 아님)
 - 별도의 build/branch 지정 불필요 — 워크플로가 artifact를 직접 업로드함
 
-#### ⑤ 사이트 메타데이터 갱신
+#### 7.2.5 사이트 메타데이터 갱신
 
 `docs/.vitepress/config.ts`에서 sitemap·OG 태그가 사용할 호스트네임을 본인 도메인으로 변경:
 
@@ -585,7 +627,7 @@ const SITE_HOSTNAME = 'https://<username>.github.io'
 
 이 값은 `sitemap.xml`의 절대 URL 생성에 쓰이므로, 정확하지 않으면 검색엔진 색인이 깨질 수 있습니다.
 
-#### ⑥ Base URL 확인
+#### 7.2.6 Base URL 확인
 
 | 배포 형태 | URL 패턴 | `base` 설정 |
 |-----------|----------|-------------|
@@ -594,7 +636,7 @@ const SITE_HOSTNAME = 'https://<username>.github.io'
 
 `<username>.github.io` 저장소는 User/Org Pages이므로 `base` 수정 없이 그대로 사용합니다.
 
-#### ⑦ 첫 배포 트리거 및 검증
+#### 7.2.7 첫 배포 트리거 및 검증
 
 ```bash
 # 메타데이터 변경 커밋
@@ -608,14 +650,14 @@ git push
 - `https://<username>.github.io` 접속 → 사이트 로딩 확인
 - HTTPS 인증서 발급·DNS 전파에 수 분이 걸릴 수 있음
 
-#### ⑧ (선택) Custom Domain 적용
+#### 7.2.8 (선택) Custom Domain 적용
 
-자체 도메인을 쓰려면 아래 [Custom Domain + HTTPS](#custom-domain--https) 절을 참조해 `docs/public/CNAME`과 DNS를 설정합니다.
+자체 도메인을 쓰려면 아래 [7.5 Custom Domain + HTTPS](#75-custom-domain--https) 절을 참조해 `docs/public/CNAME`과 DNS를 설정합니다.
 
 > [!IMPORTANT]
-> Pages Source를 `Deploy from a branch`로 둔 채 push하면 빌드 산출물(`dist`)이 없어 404가 납니다. 반드시 ④ 단계에서 `GitHub Actions`로 변경하세요.
+> Pages Source를 `Deploy from a branch`로 둔 채 push하면 빌드 산출물(`dist`)이 없어 404가 납니다. 반드시 7.2.4 단계에서 `GitHub Actions`로 변경하세요.
 
-### 워크플로 예제
+### 7.3 워크플로 예제
 
 `.github/workflows/deploy.yml`:
 
@@ -667,7 +709,7 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-### Base URL 설정
+### 7.4 Base URL 설정
 
 **Project Pages** (사용자명.github.io/저장소명) 경우:
 
@@ -688,7 +730,7 @@ export default defineConfig({
 })
 ```
 
-### Custom Domain + HTTPS
+### 7.5 Custom Domain + HTTPS
 
 1. **CNAME 파일 생성**:
 
@@ -709,9 +751,9 @@ echo "yourdomain.com" > docs/public/CNAME
 
 ---
 
-## 정적 파일 관리
+## 8. 정적 파일 관리
 
-### 이미지/PDF 저장
+### 8.1 이미지/PDF 저장
 
 `docs/public/` 하위에 저장:
 
@@ -725,7 +767,7 @@ docs/public/
     └── whitepaper.docx
 ```
 
-### Markdown에서 참조
+### 8.2 Markdown에서 참조
 
 ```markdown
 ![다이어그램](/images/diagram.png)
@@ -737,7 +779,7 @@ docs/public/
 
 ---
 
-## 기술 스택
+## 9. 기술 스택
 
 | 기술 | 용도 | 버전 |
 |------|------|------|
@@ -751,9 +793,9 @@ docs/public/
 
 ---
 
-## 문제 해결
+## 10. 문제 해결
 
-### 포스트가 사이드바에 나타나지 않음
+### 10.1 포스트가 사이드바에 나타나지 않음
 
 1. **Frontmatter 확인** — `category`, `subcategory` 필드 필수
 2. **폴더명 확인** — `docs/posts/{category}/{subcategory}/` 구조 준수
@@ -761,7 +803,7 @@ docs/public/
 4. **숨김 파일 확인** — 파일명이 `.`으로 시작하면 스캔 제외
 5. **서버 재시작** — `npm run docs:dev` 또는 Docker 재시작
 
-### HMR이 작동하지 않음
+### 10.2 HMR이 작동하지 않음
 
 ```bash
 # 개발 서버가 0.0.0.0에 바인드되어 있는지 확인
@@ -775,14 +817,14 @@ grep -n "host:" docs/.vitepress/config.ts
 - `docker-compose.dev.yml`의 포트 매핑 확인: `3031:3031`
 - 브라우저 주소: `http://localhost:3031`
 
-### 빌드 오류 ("Cannot find module 'markdown-it-emoji'")
+### 10.3 빌드 오류 ("Cannot find module 'markdown-it-emoji'")
 
 ```bash
 npm install
 npm run docs:build
 ```
 
-### 이미지가 로드되지 않음
+### 10.4 이미지가 로드되지 않음
 
 ```markdown
 # 잘못된 방식
@@ -793,15 +835,24 @@ npm run docs:build
 ![다이어그램](/images/diagram.png)  # O (절대 경로 + alt 텍스트)
 ```
 
+### 10.5 `npm run setup:giscus`가 실패할 때
+
+| 에러 메시지 | 원인 | 해결 |
+|-------------|------|------|
+| `입력이 비어 있습니다.` | stdin에 아무것도 붙여넣지 않음 | 스크립트 태그 붙여넣은 뒤 Ctrl+D |
+| `필수 속성이 누락되었거나 placeholder입니다` | `data-repo`/`data-repo-id`/`data-category-id` 중 하나가 비어있거나 `YOUR_xxx` | giscus.app에서 발급된 실제 스니펫인지 확인 |
+| `Giscus.vue를 찾을 수 없습니다` | 컴포넌트 파일이 삭제·이동됨 | `docs/.vitepress/theme/components/Giscus.vue` 복원 |
+| `GISCUS_CONFIG 블록을 찾지 못했습니다` | 컴포넌트 내 객체명을 임의 변경 | 객체명은 `GISCUS_CONFIG`로 유지 |
+
 ---
 
-## 라이선스
+## 11. 라이선스
 
 MIT License
 
 ---
 
-## 기여
+## 12. 기여
 
 이슈 및 PR 환영합니다!
 
@@ -813,4 +864,4 @@ MIT License
 
 ---
 
-**최근 업데이트**: 2026년 4월 16일
+**최근 업데이트**: 2026년 5월 25일
